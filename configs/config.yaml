@@ -1,0 +1,25 @@
+audio:
+  sample_rate: 22050        # Standard for audio ML
+  hop_length: 256
+  n_fft: 1024
+
+features:
+  n_mfcc: 20                # 20 MFCCs is the sweet spot — enough signal, not noise
+  window_size_sec: 0.3      # 500ms windows
+  hop_size_sec: 0.2        # 50ms hop = high temporal resolution
+  include_delta: true       # Delta MFCCs capture temporal dynamics
+  include_delta2: true      # Delta-delta for acceleration
+
+detection:
+  energy_threshold_percentile: 40   # Stage 1 gate — tune after analysis
+  classifier_threshold: 0.5         # Stage 2 — will be optimized for F1
+  min_event_duration_sec: 0.2
+  max_event_duration_sec: 8.0
+  merge_gap_sec: 0.05              # Merge detections within 150ms
+
+training:
+  test_size: 0.2
+  cv_folds: 5
+  positive_context_sec: 0.25        # Window around a GT timestamp = positive sample
+  negative_sample_ratio: 5          # 5 negatives per positive (handle imbalance)
+  random_state: 42

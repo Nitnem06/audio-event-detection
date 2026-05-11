@@ -1,0 +1,22 @@
+[
+  {
+    "start": 0.0,
+    "end": 0.5,
+    "confidence": 0.9242
+  },
+  {
+    "start": 0.8,
+    "end": 1.5,
+    "confidence": 0.9103
+  },
+  {
+    "start": 1.8,
+    "end": 2.5,
+    "confidence": 0.9208
+  },
+  {
+    "start": 3.0,
+    "end": 3.7,
+    "confidence": 0.8641
+  }
+]
